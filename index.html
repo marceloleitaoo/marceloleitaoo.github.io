@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcelo Leitao — Electrical Engineering Portfolio</title>
-<meta name="claude:search" content="Personal engineering portfolio website for an electrical engineering student. Visitors scroll through a single clean column of projects with videos, photos, and charts: power systems research, FRC robotics seasons, an infrared communication workshop for high school students, an RC race car, and an ultrasonic radar. Minimal layout in baby blue and navy like a student project portfolio or resume site.">
+<meta name="claude:search" content="Personal engineering portfolio website for an electrical engineering student. Visitors scroll through a single clean column of projects with videos, photos, and charts: power systems research, an FPGA avionics data bus monitor, FRC robotics seasons, an infrared communication workshop for high school students, an RC race car, and an ultrasonic radar. Minimal layout in baby blue and navy like a student project portfolio or resume site.">
 <meta name="description" content="Project portfolio of Marcelo Leitao, Electrical Engineering student at Manhattan University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +102,7 @@
 <body>
 
 <nav><div class="wrap"><b>Marcelo Leitao</b><div>
-  <a href="#research">Research</a><a href="#frc">Robotics</a><a href="#outreach">Workshop</a><a href="#rc">RC Car</a><a href="#radar">Radar</a>
+  <a href="#research">Research</a><a href="#fpga">FPGA</a><a href="#frc">Robotics</a><a href="#outreach">Workshop</a><a href="#rc">RC Car</a><a href="#radar">Radar</a>
 </div></div></nav>
 
 <header><div class="wrap">
@@ -149,6 +149,20 @@
     <figure><img src="img/pvbess-with-poster.jpg" alt="Standing next to the research poster" style="aspect-ratio:3/4;object-fit:cover"><figcaption>With the poster.</figcaption></figure>
   </div>
   <p style="margin-top:16px;font-size:14px"><a href="img/pvbess-poster.jpg" class="zoom" style="color:var(--accent);font-weight:500">View the full poster →</a></p>
+</div></section>
+
+<!-- FPGA -->
+<section id="fpga"><div class="wrap">
+  <p class="kicker">Fall 2026 · EECE 321 Embedded Systems · Team of 3</p>
+  <h2>FPGA ARINC 429 Avionics Data Bus Monitor</h2>
+  <p class="role">Built the ARINC 429 link · Verilog, ESP32-S3, Arty S7 FPGA</p>
+  <p>ARINC 429 is the data bus that most commercial aircraft use to pass sensor readings between avionics boxes. We built a bench-top monitor that receives that traffic and flags problems in it. I built the link: an ESP32-S3 transmitter that encodes 32-bit words (label, SDI, data, SSM, and odd parity) at 100 kbps, and a Verilog receiver on an Arty S7 FPGA that rebuilds each word and checks its parity.</p>
+  <p>Before going to hardware, I verified the receiver against the protocol with a Verilog testbench covering valid words, parity errors, back-to-back words, a 1 µs noise glitch, and a truncated word. It rejected every bad word and recovered every time. On hardware, the system flagged failure warnings, parity errors, missing data, stale labels, and link loss, each with the correct alert. We presented the results to the class.</p>
+  <div class="nums">
+    <div><b>522 / 522</b><span>words matched in a 6 s test</span></div>
+    <div><b>7 of 7</b><span>injected faults caught</span></div>
+    <div><b>&lt; 0.1 s</b><span>time to alert</span></div>
+  </div>
 </div></section>
 
 <!-- FRC -->
